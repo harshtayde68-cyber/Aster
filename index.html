@@ -1,0 +1,1187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Aster — Digital assets, made clear</title>
+  <style>
+    :root{
+      --ink:#171a2b;
+      --muted:#85899c;
+      --line:#eceef4;
+      --paper:#fff;
+      --bg:#f6f7fb;
+      --blue:#6659e8;
+      --blue2:#877cf5;
+      --mint:#b9f2d0;
+      --green:#13845c;
+      --red:#d65e6e;
+      --shadow:0 8px 32px rgba(32,36,66,.055);
+      --radius:18px
+    }
+    *{
+      box-sizing:border-box
+    }
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font:14px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+    }
+    button,input{
+      font:inherit
+    }
+    button{
+      cursor:pointer
+    }
+    a{
+      color:inherit;
+      text-decoration:none
+    }
+    .app{
+      min-height:100vh;
+      display:grid;
+      grid-template-columns:236px minmax(0,1fr)
+    }
+    .sidebar{
+      background:#fff;
+      border-right:1px solid var(--line);
+      padding:25px 16px 20px;
+      display:flex;
+      flex-direction:column;
+      position:sticky;
+      top:0;
+      height:100vh
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:0 12px 30px;
+      font-size:20px;
+      font-weight:800;
+      letter-spacing:-.6px
+    }
+    .brand-mark{
+      width:31px;
+      height:31px;
+      border-radius:11px;
+      background:var(--blue);
+      display:grid;
+      place-items:center;
+      color:white
+    }
+    .brand-mark svg{
+      width:18px
+    }
+    .nav-label{
+      padding:12px 13px 8px;
+      color:#a2a5b4;
+      font-size:10px;
+      font-weight:800;
+      letter-spacing:1.1px;
+      text-transform:uppercase
+    }
+    .nav{
+      display:grid;
+      gap:4px
+    }
+    .nav button{
+      border:0;
+      background:transparent;
+      color:#73788c;
+      text-align:left;
+      padding:11px 13px;
+      border-radius:11px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:600
+    }
+    .nav button.active{
+      background:#f0efff;
+      color:var(--blue)
+    }
+    .nav button:hover{
+      background:#f6f5ff;color:var(--blue)}
+      .nav svg{
+        width:18px;
+        height:18px;
+        stroke:currentColor;
+        fill:none;
+        stroke-width:1.8
+      }
+      .side-bottom{
+        margin-top:auto
+      }
+      .help-card{
+        border:1px solid var(--line);
+        border-radius:15px;
+        padding:14px;
+        margin:12px 2px 18px;
+        background:linear-gradient(135deg,#fbfaff,#f6f5ff)}
+        .help-card b{
+          display:block;
+          font-size:12px;
+          margin-bottom:5px
+        }
+        .help-card p{
+          margin:0;
+          color:var(--muted);
+          font-size:11px
+        }
+        .profile{
+          border-top:1px solid var(--line);
+          padding:17px 8px 0;
+          display:flex;
+          align-items:center;
+          gap:10px
+        }
+        .avatar{
+          width:34px;
+          height:34px;
+          border-radius:50%;
+          background:#e8e5ff;
+          color:var(--blue);
+          display:grid;
+          place-items:center;
+          font-weight:800
+        }
+        .profile small{
+          display:block;
+          color:var(--muted);
+          font-size:11px;
+          margin-top:2px
+        }
+        .dots{
+          margin-left:auto;
+          color:#888
+        }
+    main{  
+        min-width:0
+      }
+    .topbar{
+        height:77px;
+        padding:0 clamp(20px,4vw,54px);
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        border-bottom:1px solid var(--line);
+        background:rgba(255,255,255,.74)
+      }
+      .crumb{
+        font-size:13px;
+        color:var(--muted)
+      }
+        .crumb b{
+          color:var(--ink)
+        }
+    .top-actions{
+      display:flex;
+      align-items:center;
+      gap:12px
+    }
+    .icon-btn{
+      width:38px;
+      height:38px;
+      border:1px solid var(--line);
+      background:white;
+      border-radius:12px;
+      color:#74798b;
+      display:grid;
+      place-items:center;
+      position:relative
+    }
+    .icon-btn svg{
+      width:17px;
+      height:17px;
+      stroke:currentColor;
+      fill:none;
+      stroke-width:1.8
+    }
+    .dot{
+      position:absolute;
+      right:8px;
+      top:7px;
+      width:6px;
+      height:6px;
+      background:#fb9b62;
+      border-radius:50%;
+      border:1px solid white
+    }
+    .user-btn{
+      border:0;background:transparent;
+      display:flex;
+      align-items:center;
+      gap:9px;
+      font-weight:700;
+      padding:3px 0 3px 8px
+    }
+    .user-btn .avatar{
+      width:32px;
+      height:32px;
+      font-size:12px
+    }
+    .content{
+      max-width:1440px;
+      margin:0 auto;
+      padding:32px clamp(20px,4vw,54px) 48px
+    }
+    .welcome{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:23px
+    }
+    .eyebrow{
+      font-size:11px;
+      text-transform:uppercase;
+      color:var(--blue);
+      font-weight:800;
+      letter-spacing:1.25px
+    }
+    .welcome h1{
+      font-size:27px;
+      line-height:1.15;
+      letter-spacing:-.9px
+      ;margin:5px 0 0
+    }
+    .welcome p{
+      margin:7px 0 0;
+      color:var(--muted);
+      font-size:13px
+    }
+    .date-pill{
+      border:1px solid var(--line);
+      background:white;
+      padding:9px 12px;
+      border-radius:11px;
+      font-size:12px;
+      color:#62677a;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      white-space:nowrap
+    }
+    .date-pill svg{
+      width:15px;
+      height:15px;
+      stroke:#777c90;
+      fill:none;
+      stroke-width:1.8
+    }
+    .grid-top{
+      display:grid;
+      grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);
+      gap:18px
+    }
+    .card{
+      background:var(--paper);
+      border:1px solid #eff0f5;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow)
+    }
+    .balance{
+      padding:22px 24px;
+      position:relative;
+      overflow:hidden
+    }
+    .balance:after{
+      content:"";
+      position:absolute;
+      width:220px;
+      height:220px;
+      right:-100px;
+      top:-130px;
+      border-radius:50%;
+      background:#f3f1ff
+    }
+    .card-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px
+    }
+    .card-title{
+      font-size:13px;
+      font-weight:700;
+      color:#73788b;
+      display:flex;
+      align-items:center;
+      gap:7px;
+    }
+    .info{
+      width:15px;
+      height:15px;
+      border:1px solid #c2c5d1;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      font-size:10px;
+      color:#999
+    }
+    .balance-main{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap:16px;
+      margin-top:17px;
+      position:relative;
+      z-index:1
+    }
+    .amount{
+      font-size:35px;
+      letter-spacing:-1.5px;
+      font-weight:750;
+      line-height:1.1
+    }
+    .currency{
+      font-size:13px;
+      color:#999;
+      margin-left:5px;
+      font-weight:600
+    }
+    .change{
+      color:var(--green);
+      font-weight:700;
+      font-size:12px;
+      margin-top:9px;
+      display:flex;
+      align-items:center;
+      gap:5px
+    }
+    .change .period{
+      color:#a1a4b0;
+      font-weight:500
+    }
+    .balance-actions{
+      display:flex;
+      gap:8px
+    }
+    .btn{
+      border:1px solid var(--line);
+      background:white;
+      border-radius:10px;
+      padding:10px 14px;
+      color:#64697c;
+      font-weight:700;
+      font-size:12px
+    }
+    .btn.primary{
+      background:var(--blue);
+      border-color:var(--blue);
+      color:white
+    }
+    .btn:hover{
+      filter:brightness(.98);
+      transform:translateY(-1px)
+    }
+    .balance-foot{
+      display:flex;
+      gap:26px;
+      margin-top:23px;
+      padding-top:17px;
+      border-top:1px solid var(--line)
+    }
+    .mini-stat span{
+      display:block;
+      color:#9a9dac;
+      font-size:10px;
+      margin-bottom:3px
+    }
+    .mini-stat b{
+      font-size:13px
+    }
+    .allocation{
+      padding:22px 23px
+    }
+    .allocation-body{
+      display:flex;
+      align-items:center;
+      gap:20px;
+      margin-top:19px
+    }
+    .donut{
+      width:116px;
+      height:116px;
+      border-radius:50%;
+      background:conic-gradient(var(--blue) 0 42%,#8acdb1 42% 67%,#f3bd71 67% 83%,#d9d6fb 83% 100%);
+      display:grid;
+      place-items:center;
+      flex:none;
+      position:relative
+    }.donut:before{
+      content:"";
+      position:absolute;
+      inset:12px;
+      border-radius:50%;
+      background:white
+    }
+    .donut-center{
+      position:relative;
+      text-align:center
+    }
+    .donut-center strong{
+      display:block;
+      font-size:15px
+    }
+    .donut-center small{
+      font-size:9px;
+      color:#9a9dac
+    }
+    .legend{
+      display:grid;
+      gap:11px;
+      width:100%
+    }
+    .legend-row{
+      display:grid;
+      grid-template-columns:9px 1fr auto;
+      align-items:center;gap:8px;
+      font-size:11px;
+      color:#777b8d
+    }
+    .legend-row strong{
+      color:#313448;
+      font-size:11px
+    }
+    .swatch{
+      width:8px;
+      height:8px;
+      border-radius:3px;
+      background:var(--blue)
+    }
+    .swatch.s2{
+      background:#8acdb1
+    }.swatch.s3{
+      background:#f3bd71
+    }
+    .swatch.s4{
+      background:#d9d6fb
+    }
+    .market-card{
+      margin-top:18px;
+      overflow:hidden
+    }
+    .section-head{
+      padding:20px 23px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px
+    }
+    .section-head h2{
+      font-size:15px;
+      margin:0;
+      letter-spacing:-.2px
+    }
+    .section-head p{
+      margin:4px 0 0;
+      color:#9a9dac;
+      font-size:11px
+    }
+    .market-tools{
+      display:flex;
+      align-items:center;
+      gap:8px
+    }
+    .search{
+      position:relative
+    }
+    .search svg{
+      position:absolute;
+      width:15px;
+      height:15px;
+      left:11px;
+      top:10px;
+      stroke:#9b9eae;
+      fill:none;
+      stroke-width:2
+    }
+    .search input{
+      border:1px solid var(--line);
+      border-radius:9px;
+      background:#fff;
+      padding:8px 11px 8px 32px;
+      width:175px;
+      outline:none;
+      font-size:11px
+    }
+    .search input:focus{
+      border-color:#c6c1ff
+    }
+    .select{
+      border:1px solid var(--line);
+      background:#fff;
+      color:#777b8d;
+      border-radius:9px;
+      padding:8px 10px;
+      font-size:11px
+    }
+    .table-wrap{
+      overflow:auto
+    }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:690px
+    }
+    thead th
+    {
+      text-align:left;
+      padding:10px 22px;
+      color:#a2a5b2;
+      font-size:10px;
+      font-weight:600;
+      border-top:1px solid #f4f4f7;
+      border-bottom:1px solid #f4f4f7
+    }
+    thead th:not(:first-child){
+      text-align:right
+    }tbody td{
+      padding:13px 22px;
+      border-bottom:1px solid #f3f4f7;
+      font-size:12px
+    }
+    tbody tr:last-child td{
+      border-bottom:0
+    }
+    tbody td:not(:first-child){
+      text-align:right
+    }.coin{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      text-align:left
+    }
+    .coin-icon{
+      width:31px;
+      height:31px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      font-weight:800;
+      font-size:12px;
+      background:#f4f1e8;
+      color:#b89735
+    }
+    .coin-icon.eth{
+      background:#eeeefe;
+      color:#8176d9
+    }
+    .coin-icon.sol{
+      background:#e9f8f3;
+      color:#37a889
+    }
+    .coin-icon.xrp{
+      background:#f1f2f5;
+      color:#535b6b
+    }
+    .coin-icon.ada{
+      background:#edf4ff;
+      color:#4d86d3
+    }
+    .coin-name{
+      font-weight:700
+    }
+    .coin-symbol{
+      display:block;
+      font-size:10px;
+      color:#9a9dac;
+      margin-top:1px
+    }
+    .price{
+      font-weight:700
+    }
+    .up{
+      color:var(--green)
+    }
+    .down{
+      color:var(--red)
+    }
+    .spark{
+      width:75px;
+      height:26px;
+      margin-left:auto;
+      display:block
+    }
+    .spark path{
+      fill:none;
+      stroke:#3ab98b;
+      stroke-width:2;
+      stroke-linecap:round
+    }
+    .spark.down-path path{
+      stroke:#e1858e
+    }
+    .action-link{
+      border:0;
+      background:none;
+      color:var(--blue);
+      font-weight:700;
+      font-size:11px;
+      padding:6px
+    }
+    .action-link:hover{
+      text-decoration:underline
+    }
+    .empty{
+      padding:30px;
+      text-align:center;
+      color:#999
+    }
+    .market-foot{
+      border-top:1px solid #f3f4f7;
+      padding:12px 22px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      color:#a0a3b1;
+      font-size:10px
+    }
+    .view-all{
+      color:var(--blue);
+      font-weight:700;
+      font-size:11px
+    }
+
+    .bottom-grid{
+      display:grid;
+      grid-template-columns:minmax(0,1fr);
+      gap:18px;
+      margin-top:18px
+    }
+    .chart-card,.activity-card{
+      padding:20px 23px
+    }
+    .chart-heading{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap
+    }
+    .chart-heading .card-title{
+      color:var(--ink);
+      font-size:14px
+    }
+    .chart-price{
+      margin-top:12px;
+      font-size:22px;
+      font-weight:750;
+      letter-spacing:-.6px
+    }
+    .chart-change{
+      margin-left:7px;
+      color:var(--green);
+      font-size:11px;
+      font-weight:700;
+      white-space:nowrap
+    }
+    .chart-label{
+      margin-top:4px;
+      color:#a2a5b2;
+      font-size:10px
+    }
+    .chart-switch{
+      display:flex;
+      gap:3px;
+      padding:3px;
+      border-radius:9px;
+      background:#f6f6fa
+    }
+    .chart-switch button{
+      border:0;
+      border-radius:7px;
+      padding:6px 8px;
+      background:transparent;
+      color:#9699a8;
+      font-size:10px
+    }
+    .chart-switch button.active{
+      background:#fff;
+      color:var(--blue);
+      box-shadow:0 1px 3px #1b1b2b14
+    }
+    .chart{
+      position:relative;
+      height:148px;
+      margin-top:15px
+    }
+    .chart svg{
+      display:block;
+      width:100%;
+      height:100%;
+      overflow:visible
+    }
+    .chart-grid{
+      fill:none;
+      stroke:#f0f1f5;
+      stroke-width:1;
+      vector-effect:non-scaling-stroke
+    }
+    .chart-area{
+      fill:url(#chart-fill);
+      stroke:none
+    }
+    .chart-line{
+      fill:none;
+      stroke:var(--blue);
+      stroke-width:2.5;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+      vector-effect:non-scaling-stroke
+    }
+    .chart-labels{
+      display:flex;
+      justify-content:space-between;
+      margin-top:5px;
+      color:#b0b2bd;
+      font-size:9px
+    }
+    @media(max-width:1050px){
+      .bottom-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:700px){
+      .chart-card{padding:18px}
+      .chart-heading{gap:12px}
+      .chart-switch{max-width:100%}
+      .chart-switch button{padding:6px 7px}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="Aster home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 3 21 20h-4l-5-10-5 10H3L12 3Z" fill="currentColor"/>
+            <path d="M9.5 16h5" stroke="#b9f2d0" stroke-width="2"/>
+          </svg>
+        </span>aster<span style="color:var(--blue)">.
+        </span>
+      </a>
+      <div class="nav-label">Workspace</div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="active" data-page="Overview">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" rx="2"/>
+            <rect x="14" y="3" width="7" height="5" rx="2"/>
+            <rect x="14" y="12" width="7" height="9" rx="2"/>
+            <rect x="3" y="14" width="7" height="7" rx="2"/>
+          </svg>
+          Overview
+        </button>
+        <button data-page="Markets">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 19V5m0 14h17"/>
+            <path d="m7 15 4-4 3 2 6-7"/>
+          </svg>
+          Markets
+        </button>
+        <button data-page="My portfolio">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 7.5h16v12H4z"/>
+            <path d="M4 10h16M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-8 7h3"/>
+          </svg>
+          My portfolio
+        </button>
+        <button data-page="Activity">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 12h4l3-8 4 16 3-8h3"/>
+          </svg>
+          Activity
+        </button>
+      </nav>
+      <div class="nav-label" style="margin-top:23px">Learn</div>
+      <nav class="nav">
+        <button data-page="Learn">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/>
+          <path d="M4 5v16m5-13h7m-7 4h7"/>
+        </svg>
+        Academy
+      </button>
+      <button data-page="Help center">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M9.6 9a2.5 2.5 0 1 1 4.7 1.2c-.8 1.1-2.3 1.3-2.3 3M12 17h.01"/>
+        </svg>
+        Help center
+      </button>
+    </nav>
+      <div class="side-bottom">
+        <div class="help-card">
+          <b>Your demo workspace</b>
+          <p>Explore the interface with sample data. No real assets or transactions.</p>
+        </div><div class="profile">
+          <div class="avatar">JD</div>
+          <div><b style="font-size:12px">Jordan Davis</b>
+            <small>Demo account</small>
+          </div>
+          <span class="dots">···</span>
+        </div>
+      </div>
+    </aside>
+    <main id="overview">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg></button><div class="crumb">
+              Workspace 
+              <span style="padding:0 8px;color:#c2c4cf">
+                /
+              </span>
+              <b id="crumbPage">Overview</b>
+            </div>
+          </div>
+          <div class="top-actions">
+            <button class="icon-btn" id="notif" aria-label="Notifications">
+              <span class="dot">
+              </span>
+              <svg viewBox="0 0 24 24">
+                <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
+              </svg>
+            </button>
+            <button class="user-btn">
+              <span class="avatar">
+                JD
+              </span>
+              <span>Jordan</span>
+              <span style="color:#a1a4b2;font-size:10px">
+                ⌄
+              </span>
+            </button>
+          </div>
+        </header>
+      <div class="content">
+        <section class="welcome">
+          <div>
+            <div class="eyebrow">
+              Monday, November 30, 2026
+            </div>
+            <h1>Good morning, Jordan 
+              <span>
+                ✦
+              </span>
+            </h1>
+            <p>Here’s what’s happening with your demo portfolio today.</p>
+          </div>
+          <div class="date-pill">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="5" width="18" height="16" rx="2"/>
+              <path d="M16 3v4M8 3v4M3 10h18"/>
+            </svg>
+            Last 30 days 
+            <span style="font-size:10px">
+              ⌄
+            </span>
+          </div>
+        </section>
+        <section class="grid-top">
+          <article class="card balance">
+            <div class="card-head">
+              <div class="card-title">
+                Total demo balance 
+                <span class="info">
+                  i
+                </span>
+              </div>
+              <button class="icon-btn" style="width:31px;height:31px" id="hideBalance" aria-label="Hide balance">
+                <svg viewBox="0 0 24 24">
+                  <path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"/>
+                  <circle cx="12" cy="12" r="2.5"/>
+                </svg>
+              </button>
+            </div>
+            <div class="balance-main">
+              <div>
+                <div>
+                  <span class="amount" id="balanceAmount">
+                    $24,680.50
+                  </span>
+                  <span class="currency">
+                    USD
+                  </span>
+                </div>
+                <div class="change">
+                  ↗ 4.28% 
+                  <span class="period">
+                    vs. previous 30 days
+                  </span>
+                </div>
+              </div>
+              <div class="balance-actions">
+                <button class="btn primary" data-toast="This demo doesn’t connect to a trading account.">
+                  Explore markets&nbsp; ↗
+                </button>
+                <button class="btn" data-toast="Portfolio values are sample data for this demo.">
+                  View portfolio
+                </button>
+              </div>
+            </div>
+            <div class="balance-foot">
+              <div class="mini-stat">
+                <span>Sample assets</span>
+                <b>6 assets</b>
+              </div>
+              <div class="mini-stat">
+                <span>Demo change</span>
+                <b class="up">+$1,012.84</b>
+              </div>
+              <div class="mini-stat">
+                <span>Workspace</span>
+                <b>Practice mode</b>
+              </div>
+            </div>
+          </article>
+          <article class="card allocation">
+            <div class="card-head">
+              <div>
+                <div class="card-title" style="color:var(--ink);font-size:14px">
+                  Portfolio mix
+                </div>
+                <div style="font-size:10px;color:#a0a3b0;margin-top:3px">
+                  Sample allocation by asset
+                </div>
+              </div>
+              <button class="select" data-toast="Allocation is illustrative sample data.">
+                30 days&nbsp;⌄
+              </button>
+            </div>
+            <div class="allocation-body">
+              <div class="donut">
+                <div class="donut-center">
+                  <strong>100%</strong>
+                  <small>sample</small>
+                </div>
+              </div>
+              <div class="legend">
+                <div class="legend-row">
+                  <span class="swatch"></span>
+                  <span>Bitcoin</span>
+                  <strong>42%</strong>
+                </div>
+                <div class="legend-row">
+                  <span class="swatch s2"></span>
+                  <span>Ethereum</span>
+                  <strong>25%</strong>
+                </div>
+                <div class="legend-row">
+                  <span class="swatch s3"></span>
+                  <span>Solana</span>
+                  <strong>16%</strong>
+                </div>
+                <div class="legend-row">
+                  <span class="swatch s4"></span>
+                  <span>Other</span>
+                  <strong>17%</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+        <section class="card market-card" id="markets">
+          <div class="section-head">
+            <div>
+              <h2>Market watch</h2>
+              <p>Sample prices for interface preview · Not live market data</p>
+            </div>
+            <div class="market-tools">
+              <div class="search">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="10.8" cy="10.8" r="6.8"/>
+                  <path d="m16 16 5 5"/>
+                </svg>
+                <input id="search" type="search" placeholder="Search assets" aria-label="Search assets">
+              </div>
+              <button class="select" id="filterBtn">All assets&nbsp;⌄</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Asset</th>
+                  <th>Sample price</th>
+                  <th>24h change</th>
+                  <th>7d trend</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="marketRows"></tbody>
+            </table>
+          </div>
+          <div class="market-foot">
+            <span>Illustrative values · For educational preview only</span>
+            <button class="view-all" data-toast="You’re viewing all sample assets.">View all assets&nbsp; →</button>
+          </div>
+        </section>
+        <section class="bottom-grid">
+          <article class="card chart-card">
+            <div class="chart-heading">
+              <div>
+                <div class="card-title">Portfolio performance</div>
+                <div class="chart-price">$24,680.50 <span class="chart-change">↗ 4.28%</span></div>
+                <div class="chart-label">Illustrative demo value · USD</div>
+              </div>
+              <div class="chart-switch" id="ranges">
+                <button data-range="1D">1D</button>
+                <button data-range="1W">1W</button>
+                <button data-range="1M" class="active">1M</button>
+                <button data-range="3M">3M</button>
+                <button data-range="1Y">1Y</button>
+              </div>
+            </div>
+            <div class="chart">
+              <svg viewBox="0 0 640 150" preserveAspectRatio="none" role="img" aria-label="Illustrative portfolio chart">
+                <defs>
+                  <linearGradient id="chart-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#786cf1" stop-opacity=".2"/>
+                    <stop offset="100%" stop-color="#786cf1" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path id="chartArea" class="chart-area" d="M0 119 L28 112 L58 118 L89 91 L118 100 L150 79 L181 86 L213 66 L244 81 L275 58 L306 70 L337 50 L368 63 L399 40 L430 54 L461 34 L492 47 L523 27 L554 38 L585 20 L615 30 L640 13 L640 150 L0 150 Z"/>
+                <path class="chart-grid" d="M0 25H640 M0 65H640 M0 105H640 M0 145H640"/>
+                <path id="chartLine" class="chart-line" d="M0 119 L28 112 L58 118 L89 91 L118 100 L150 79 L181 86 L213 66 L244 81 L275 58 L306 70 L337 50 L368 63 L399 40 L430 54 L461 34 L492 47 L523 27 L554 38 L585 20 L615 30 L640 13"/>
+              </svg>
+            </div>
+            <div class="chart-labels">
+              <span>Nov 01</span><span>Nov 07</span><span>Nov 14</span><span>Nov 21</span><span>Nov 30</span>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div><div class="toast" id="toast" role="status"></div>
+  <script>
+    const assets = [
+      { name: "Bitcoin", sym: "BTC", icon: "₿", cls: "", price: "$67,842.10", chg: "+2.41%", up: true, path: "M1 22 13 14 22 17 37 7 50 15 65 4 75 10" },
+      { name: "Ethereum", sym: "ETH", icon: "◆", cls: "eth", price: "$3,521.68", chg: "+1.86%", up: true, path: "M1 20 12 15 24 18 37 7 49 12 61 5 75 8" },
+      { name: "Solana", sym: "SOL", icon: "S", cls: "sol", price: "$184.32", chg: "−0.72%", up: false, path: "M1 7 13 11 25 6 37 19 49 13 62 21 75 14" },
+      { name: "XRP", sym: "XRP", icon: "✕", cls: "xrp", price: "$0.6248", chg: "+0.93%", up: true, path: "M1 21 12 13 24 16 36 10 48 13 62 5 75 7" },
+      { name: "Cardano", sym: "ADA", icon: "A", cls: "ada", price: "$0.4481", chg: "−1.12%", up: false, path: "M1 5 12 11 24 7 37 18 50 13 61 20 75 12" }
+    ];
+
+    const chartPaths = {
+      "1D": "M0 112 L35 104 L70 111 L105 72 L140 88 L175 62 L210 79 L245 54 L280 63 L315 46 L350 58 L385 38 L420 50 L455 31 L490 45 L525 28 L560 36 L600 21 L640 26",
+      "1W": "M0 126 L35 118 L70 121 L105 105 L140 111 L175 83 L210 91 L245 68 L280 75 L315 60 L350 72 L385 48 L420 61 L455 38 L490 49 L525 34 L560 42 L600 21 L640 28",
+      "1M": "M0 119 L28 112 L58 118 L89 91 L118 100 L150 79 L181 86 L213 66 L244 81 L275 58 L306 70 L337 50 L368 63 L399 40 L430 54 L461 34 L492 47 L523 27 L554 38 L585 20 L615 30 L640 13",
+      "3M": "M0 132 L30 123 L60 126 L90 95 L120 104 L150 88 L180 94 L210 75 L240 81 L270 64 L300 76 L330 51 L360 58 L390 44 L420 52 L450 31 L480 43 L510 30 L540 36 L570 16 L600 24 L640 10",
+      "1Y": "M0 137 L30 125 L60 131 L90 107 L120 114 L150 83 L180 99 L210 81 L240 88 L270 63 L300 76 L330 51 L360 64 L390 46 L420 53 L450 29 L480 44 L510 35 L540 42 L570 19 L600 28 L640 8"
+    };
+
+    const rows = document.getElementById("marketRows");
+    const searchInput = document.getElementById("search");
+    const toast = document.getElementById("toast");
+    const rangeButtons = document.getElementById("ranges");
+    let toastTimer;
+    let balanceHidden = false;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function hideToast() {
+        toast.classList.remove("show");
+      }, 2500);
+    }
+
+    function matchesSearch(asset, query) {
+      return (asset.name + " " + asset.sym).toLowerCase().includes(query.toLowerCase());
+    }
+
+    function renderAssetRow(asset) {
+      const directionClass = asset.up ? "up" : "down";
+      const sparkClass = asset.up ? "" : "down-path";
+      return `<tr>
+        <td><div class="coin"><span class="coin-icon ${asset.cls}">${asset.icon}</span><span class="coin-name">${asset.name}<span class="coin-symbol">${asset.sym}</span></span></div></td>
+        <td class="price">${asset.price}</td>
+        <td class="${directionClass}">${asset.chg}</td>
+        <td><svg class="spark ${sparkClass}" viewBox="0 0 76 26" preserveAspectRatio="none"><path d="${asset.path}"/></svg></td>
+        <td><button class="action-link" data-toast="${asset.name} is shown with sample data only.">Details&nbsp; →</button></td>
+      </tr>`;
+    }
+
+    function renderRows(query) {
+      const filteredAssets = assets.filter(function keepMatchingAsset(asset) {
+        return matchesSearch(asset, query);
+      });
+      rows.innerHTML = filteredAssets.length
+        ? filteredAssets.map(renderAssetRow).join("")
+        : '<tr><td colspan="5" class="empty">No sample assets match that search.</td></tr>';
+    }
+
+    function handleSearchInput(event) {
+      renderRows(event.target.value);
+    }
+
+    function updateChart(range) {
+      const linePath = chartPaths[range];
+      const areaPath = `${linePath} L640 150 L0 150 Z`;
+      document.getElementById("chartLine").setAttribute("d", linePath);
+      document.getElementById("chartArea").setAttribute("d", areaPath);
+    }
+
+    function handleRangeClick(event) {
+      const button = event.target.closest("button[data-range]");
+      if (!button) return;
+      rangeButtons.querySelectorAll("button").forEach(function clearActiveRange(rangeButton) {
+        rangeButton.classList.remove("active");
+      });
+      button.classList.add("active");
+      updateChart(button.dataset.range);
+    }
+
+    function handleToastClick(event) {
+      const button = event.target.closest("[data-toast]");
+      if (button) showToast(button.dataset.toast);
+    }
+
+    function handlePageNavigation(event) {
+      const button = event.target.closest("button[data-page]");
+      if (!button) return;
+      document.querySelectorAll(".nav button").forEach(function clearActivePage(navButton) {
+        navButton.classList.remove("active");
+      });
+      button.classList.add("active");
+      document.getElementById("crumbPage").textContent = button.dataset.page;
+      document.getElementById("sidebar").classList.remove("open");
+      showToast(`${button.dataset.page} preview selected.`);
+    }
+
+    function handleNotificationClick() {
+      showToast("You’re all caught up.");
+    }
+
+    function handleFilterClick() {
+      showToast("Showing all sample assets.");
+    }
+
+    function handleMenuClick() {
+      document.getElementById("sidebar").classList.toggle("open");
+    }
+
+    function toggleBalanceVisibility() {
+      balanceHidden = !balanceHidden;
+      document.getElementById("balanceAmount").textContent = balanceHidden ? "••••••••" : "$24,680.50";
+    }
+
+    renderRows("");
+    searchInput.addEventListener("input", handleSearchInput);
+    rangeButtons.addEventListener("click", handleRangeClick);
+    document.addEventListener("click", handleToastClick);
+    document.addEventListener("click", handlePageNavigation);
+    document.getElementById("notif").addEventListener("click", handleNotificationClick);
+    document.getElementById("filterBtn").addEventListener("click", handleFilterClick);
+    document.getElementById("menuBtn").addEventListener("click", handleMenuClick);
+    document.getElementById("hideBalance").addEventListener("click", toggleBalanceVisibility);
+  </script>
+</body>
+</html>
